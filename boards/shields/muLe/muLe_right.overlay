@@ -1,10 +1,18 @@
 #include "muLe.dtsi"
 
-&matrix_transform_L25_R25 { col-offset = <6>; };
-&matrix_transform_L25_R21 { col-offset = <6>; };
-&matrix_transform_L25_R19 { col-offset = <6>; };
-&matrix_transform_L25_R18 { col-offset = <6>; };
-&matrix_transform_L21_R25 { col-offset = <6>; };
-&matrix_transform_L21_R21 { col-offset = <6>; };
-&matrix_transform_L21_R19 { col-offset = <6>; };
-&matrix_transform_L21_R18 { col-offset = <6>; };
+&matrix_transformL25R25 { col-offset = <6>; };
+&matrix_transformL25R21 { col-offset = <6>; };
+&matrix_transformL25R19 { col-offset = <6>; };
+&matrix_transformL25R18 { col-offset = <6>; };
+&matrix_transformL21R25 { col-offset = <6>; };
+&matrix_transformL21R21 { col-offset = <6>; };
+&matrix_transformL21R19 { col-offset = <6>; };
+&matrix_transformL21R18 { col-offset = <6>; };
+&matrix_transformL19R25 { col-offset = <6>; };
+&matrix_transformL19R21 { col-offset = <6>; };
+&matrix_transformL19R19 { col-offset = <6>; };
+&matrix_transformL19R18 { col-offset = <6>; };
+&matrix_transformL18R25 { col-offset = <6>; };
+&matrix_transformL18R21 { col-offset = <6>; };
+&matrix_transformL18R19 { col-offset = <6>; };
+&matrix_transformL18R18 { col-offset = <6>; };
