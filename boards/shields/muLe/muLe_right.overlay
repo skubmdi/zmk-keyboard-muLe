@@ -1,3 +1,10 @@
 #include "muLe.dtsi"
 
-&matrix_transform { col-offset = <6>; };
+&matrix_transform_L25_R25 { col-offset = <6>; };
+&matrix_transform_L25_R21 { col-offset = <6>; };
+&matrix_transform_L25_R19 { col-offset = <6>; };
+&matrix_transform_L25_R18 { col-offset = <6>; };
+&matrix_transform_L21_R25 { col-offset = <6>; };
+&matrix_transform_L21_R21 { col-offset = <6>; };
+&matrix_transform_L21_R19 { col-offset = <6>; };
+&matrix_transform_L21_R18 { col-offset = <6>; };

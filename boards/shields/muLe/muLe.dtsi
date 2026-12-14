@@ -1,104 +1,98 @@
 #include <physical_layouts.dtsi>
 #include <dt-bindings/zmk/matrix_transform.h>
 
+#define MAP_L21(r) RC(r, 1) RC(r, 2) RC(r, 3) RC(r, 4) RC(r, 5)
+#define MAP_L25(r) RC(r, 0) MAP_L21(r)
+#define MAP_R21(r) RC(r,11) RC(r,10) RC(r, 9) RC(r, 8) RC(r, 7)
+#define MAP_R25(r) MAP_R21(r) RC(r, 6)
+
+#define MAP_L18(r) MAP_L21(r)
+#define MAP_R18(r) MAP_R21(r)
+#define MAP_L19(r) MAP_L21(r)
+#define MAP_R19(r) MAP_R21(r)
+
+#define MAP_L21T RC(3, 1) RC(3, 2) RC(4, 3) RC(4, 4) RC(3, 4) RC(3, 5)
+#define MAP_R21T RC(3,11) RC(3,10) RC(4,10) RC(4, 9) RC(3, 8) RC(3, 7)
+#define MAP_L25T RC(3, 0) MAP_L21T
+#define MAP_R25T MAP_R21T RC(3, 6)
+
+#define MAP_L18T RC(3, 0) RC(3, 1) RC(3, 4) RC(3, 5)
+#define MAP_R18T RC(3,11) RC(3,10) RC(3, 7) RC(3, 6)
+#define MAP_L19T RC(3, 0) RC(3, 1) RC(3, 2) RC(3, 4) RC(3, 5)
+#define MAP_R19T RC(3,11) RC(3,10) RC(3, 8) RC(3, 7) RC(3, 6)
+
+#define KPA(x, y) <&key_physical_attrs 100 100 x y 0 0 0>
+#define KPA_L21(r) KPA(100, (r + 50)), KPA(200, (r + 25)), KPA(300, (r + 0)), KPA(400, (r + 25)), KPA(500, (r + 50))
+#define KPA_L25(r) KPA(0, (r + 50)), KPA_L21(r)
+#define KPA_R21(r) KPA(850, (r + 50)), KPA(950, (r + 25)), KPA(1050, (r + 0)), KPA(1150, (r + 25)), KPA(1250, (r + 50))
+#define KPA_R25(r) KPA_R21(r), KPA(1350, (r + 50))
+
+#define KPA_L18(r) KPA_L21(r)
+#define KPA_R18(r) KPA_R21(r)
+#define KPA_L19(r) KPA_L21(r)
+#define KPA_R19(r) KPA_R21(r)
+
+#define KPA_L21T KPA(100, 350), KPA(200, 325), KPA(300, 300), KPA(400, 325), KPA(500, 350), KPA(600, 350)
+#define KPA_R21T KPA(750, 350), KPA(850, 350), KPA(950, 325), KPA(1050, 300), KPA(1150, 325), KPA(1250, 350)
+#define KPA_L25T KPA(0, 350), KPA_L21T
+#define KPA_R25T KPA_R21T, KPA(1350, 350)
+
+#define KPA_L18T KPA(100, 350), KPA(500, 350), KPA(600, 350)
+#define KPA_R18T KPA(750, 350), KPA(850, 350), KPA(1250, 350)
+#define KPA_L19T KPA(100, 350), KPA(200, 325), KPA(500, 350), KPA(600, 350)
+#define KPA_R19T KPA(750, 350), KPA(850, 350), KPA(1150, 325), KPA(1250, 350)
+
+#define MAP_LxR(l, r) MAP_L##l(0) MAP_R##r(0) MAP_L##l(1) MAP_R##r(1) MAP_L##l(2) MAP_R##r(2) MAP_L##l##T MAP_R##r##T
+#define KPA_LxR(l, r) KPA_L##l(0), KPA_R##r(0), KPA_L##l(100), KPA_R##r(100), KPA_L##l(200), KPA_R##r(200), KPA_L##l##T, KPA_R##r##T
+
+#define MT(r, c, m) compatible = "zmk,matrix-transform"; \
+    rows = <r>; columns = <c>; map = <m>;
+#define PL(n, k, t, ...) compatible = "zmk,physical-layout"; \
+    display-name = n; kscan = <k>; transform = <t>; keys = __VA_ARGS__;
+
+#define NODE_LABEL(n, b) n: n { b }
+
+#define COL_GPIO(port, pin) <&gpio##port pin GPIO_ACTIVE_HIGH>
+#define ROW_GPIO(port, pin) <&gpio##port pin (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+
 / {
 
     chosen {
         
         zmk,kscan = &kscan;
-        zmk,physical-layout = &physical_layout;
     };
 
     kscan: kscan {
 
         compatible = "zmk,kscan-gpio-matrix";
-        wakeup-source;
-        diode-direction = "col2row";
-        col-gpios
-            = <&gpio1 12 GPIO_ACTIVE_HIGH>
-            , <&gpio1 11 GPIO_ACTIVE_HIGH>
-            , <&gpio1 13 GPIO_ACTIVE_HIGH>
-            , <&gpio0 05 GPIO_ACTIVE_HIGH>
-            , <&gpio1 14 GPIO_ACTIVE_HIGH>
-            , <&gpio1 15 GPIO_ACTIVE_HIGH>
-        ;
-        row-gpios
-            = <&gpio0 04 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-            , <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-            , <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-            , <&gpio0 03 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-            , <&gpio0 02 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-        ;
+        wakeup-source; diode-direction = "col2row";
+        row-gpios = ROW_GPIO(0, 04), ROW_GPIO(0, 29), ROW_GPIO(0, 28), ROW_GPIO(0, 03), ROW_GPIO(0, 02);
+        col-gpios = COL_GPIO(1, 12), COL_GPIO(1, 11), COL_GPIO(1, 13), COL_GPIO(0, 05), COL_GPIO(1, 14), COL_GPIO(1, 15);
     };
-
-	matrix_transform: matrix_transform {
-		compatible = "zmk,matrix-transform";
-		rows = <5>;
-		columns = <12>;
-		map = <
-            RC(0,0) RC(0,1) RC(0,2) RC(0,3) RC(0,4) RC(0,5)                  RC(0,11) RC(0,10) RC(0,9) RC(0,8) RC(0,7) RC(0,6)
-            RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5)                  RC(1,11) RC(1,10) RC(1,9) RC(1,8) RC(1,7) RC(1,6)
-            RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)                  RC(2,11) RC(2,10) RC(2,9) RC(2,8) RC(2,7) RC(2,6)
-            RC(3,0) RC(3,1) RC(3,2) RC(4,3) RC(4,4) RC(3,4) RC(3,5) RC(3,11) RC(3,10) RC(4,10) RC(4,9) RC(3,8) RC(3,7) RC(3,6)
-        >;
-	};
-
-	physical_layout: physical_layout {
-		compatible = "zmk,physical-layout";
-		kscan = <&kscan>;
-        display-name = "default";
-		transform = <&matrix_transform>;
-        keys  //                     w   h    x    y     rot    rx    ry
-            = <&key_physical_attrs 100 100    0   50       0     0     0>
-            , <&key_physical_attrs 100 100  100   50       0     0     0>
-            , <&key_physical_attrs 100 100  200   25       0     0     0>
-            , <&key_physical_attrs 100 100  300    0       0     0     0>
-            , <&key_physical_attrs 100 100  400   25       0     0     0>
-            , <&key_physical_attrs 100 100  500   50       0     0     0>
-            , <&key_physical_attrs 100 100  900   50       0     0     0>
-            , <&key_physical_attrs 100 100 1000   25       0     0     0>
-            , <&key_physical_attrs 100 100 1100    0       0     0     0>
-            , <&key_physical_attrs 100 100 1200   25       0     0     0>
-            , <&key_physical_attrs 100 100 1300   50       0     0     0>
-            , <&key_physical_attrs 100 100 1400   50       0     0     0>
-            , <&key_physical_attrs 100 100    0  150       0     0     0>
-            , <&key_physical_attrs 100 100  100  150       0     0     0>
-            , <&key_physical_attrs 100 100  200  125       0     0     0>
-            , <&key_physical_attrs 100 100  300  100       0     0     0>
-            , <&key_physical_attrs 100 100  400  125       0     0     0>
-            , <&key_physical_attrs 100 100  500  150       0     0     0>
-            , <&key_physical_attrs 100 100  900  150       0     0     0>
-            , <&key_physical_attrs 100 100 1000  125       0     0     0>
-            , <&key_physical_attrs 100 100 1100  100       0     0     0>
-            , <&key_physical_attrs 100 100 1200  125       0     0     0>
-            , <&key_physical_attrs 100 100 1300  150       0     0     0>
-            , <&key_physical_attrs 100 100 1400  150       0     0     0>
-            , <&key_physical_attrs 100 100    0  250       0     0     0>
-            , <&key_physical_attrs 100 100  100  250       0     0     0>
-            , <&key_physical_attrs 100 100  200  225       0     0     0>
-            , <&key_physical_attrs 100 100  300  200       0     0     0>
-            , <&key_physical_attrs 100 100  400  225       0     0     0>
-            , <&key_physical_attrs 100 100  500  250       0     0     0>
-            , <&key_physical_attrs 100 100  900  250       0     0     0>
-            , <&key_physical_attrs 100 100 1000  225       0     0     0>
-            , <&key_physical_attrs 100 100 1100  200       0     0     0>
-            , <&key_physical_attrs 100 100 1200  225       0     0     0>
-            , <&key_physical_attrs 100 100 1300  250       0     0     0>
-            , <&key_physical_attrs 100 100 1400  250       0     0     0>
-            , <&key_physical_attrs 100 100    0  350       0     0     0>
-            , <&key_physical_attrs 100 100  100  350       0     0     0>
-            , <&key_physical_attrs 100 100  200  325       0     0     0>
-            , <&key_physical_attrs 100 100  300  300       0     0     0>
-            , <&key_physical_attrs 100 100  400  325       0     0     0>
-            , <&key_physical_attrs 100 100  500  350       0     0     0>
-            , <&key_physical_attrs 100 100  600  350       0     0     0>
-            , <&key_physical_attrs 100 100  800  350       0     0     0>
-            , <&key_physical_attrs 100 100  900  350       0     0     0>
-            , <&key_physical_attrs 100 100 1000  325       0     0     0>
-            , <&key_physical_attrs 100 100 1100  300       0     0     0>
-            , <&key_physical_attrs 100 100 1200  325       0     0     0>
-            , <&key_physical_attrs 100 100 1300  350       0     0     0>
-            , <&key_physical_attrs 100 100 1400  350       0     0     0>
-        ;
-	};
+    
+    NODE_LABEL(layoutL25R25, PL("L25R25", &kscan, &matrix_transformL25R25, KPA_LxR(25, 25)));
+    NODE_LABEL(layoutL25R21, PL("L25R21", &kscan, &matrix_transformL25R21, KPA_LxR(25, 21)));
+    NODE_LABEL(layoutL25R19, PL("L25R19", &kscan, &matrix_transformL25R19, KPA_LxR(25, 19)));
+    NODE_LABEL(layoutL25R18, PL("L25R18", &kscan, &matrix_transformL25R18, KPA_LxR(25, 18)));
+    NODE_LABEL(layoutL21R25, PL("L21R25", &kscan, &matrix_transformL21R25, KPA_LxR(21, 25)));
+    NODE_LABEL(layoutL21R21, PL("L21R21", &kscan, &matrix_transformL21R21, KPA_LxR(21, 21)));
+    NODE_LABEL(layoutL21R19, PL("L21R19", &kscan, &matrix_transformL21R19, KPA_LxR(21, 19)));
+    NODE_LABEL(layoutL21R18, PL("L21R18", &kscan, &matrix_transformL21R18, KPA_LxR(21, 18)));
+    NODE_LABEL(layoutL19R25, PL("L19R25", &kscan, &matrix_transformL19R25, KPA_LxR(19, 25)));
+    NODE_LABEL(layoutL19R21, PL("L19R21", &kscan, &matrix_transformL19R21, KPA_LxR(19, 21)));
+    NODE_LABEL(layoutL19R19, PL("L19R19", &kscan, &matrix_transformL19R19, KPA_LxR(19, 19)));
+    NODE_LABEL(layoutL19R18, PL("L19R18", &kscan, &matrix_transformL19R18, KPA_LxR(19, 18)));
+    NODE_LABEL(layoutL18R25, PL("L18R25", &kscan, &matrix_transformL18R25, KPA_LxR(18, 25)));
+    NODE_LABEL(layoutL18R21, PL("L18R21", &kscan, &matrix_transformL18R21, KPA_LxR(18, 21)));
+    NODE_LABEL(layoutL18R19, PL("L18R19", &kscan, &matrix_transformL18R19, KPA_LxR(18, 19)));
+    NODE_LABEL(layoutL18R18, PL("L18R18", &kscan, &matrix_transformL18R18, KPA_LxR(18, 18)));
+    
+    NODE_LABEL(matrix_transformL25R25, MT(5, 12, MAP_LxR(25, 25))); NODE_LABEL(matrix_transformL19R25, MT(5, 12, MAP_LxR(19, 25)));
+    NODE_LABEL(matrix_transformL25R21, MT(5, 12, MAP_LxR(25, 21))); NODE_LABEL(matrix_transformL19R21, MT(5, 12, MAP_LxR(19, 21)));
+    NODE_LABEL(matrix_transformL25R19, MT(5, 12, MAP_LxR(25, 19))); NODE_LABEL(matrix_transformL19R19, MT(4, 12, MAP_LxR(19, 19)));
+    NODE_LABEL(matrix_transformL25R18, MT(5, 12, MAP_LxR(25, 18))); NODE_LABEL(matrix_transformL19R18, MT(4, 12, MAP_LxR(19, 18)));
+    NODE_LABEL(matrix_transformL21R25, MT(5, 12, MAP_LxR(21, 25))); NODE_LABEL(matrix_transformL18R25, MT(5, 12, MAP_LxR(18, 25)));
+    NODE_LABEL(matrix_transformL21R21, MT(5, 12, MAP_LxR(21, 21))); NODE_LABEL(matrix_transformL18R21, MT(5, 12, MAP_LxR(18, 21)));
+    NODE_LABEL(matrix_transformL21R19, MT(5, 12, MAP_LxR(21, 19))); NODE_LABEL(matrix_transformL18R19, MT(4, 12, MAP_LxR(18, 19)));
+    NODE_LABEL(matrix_transformL21R18, MT(5, 12, MAP_LxR(21, 18))); NODE_LABEL(matrix_transformL18R18, MT(4, 12, MAP_LxR(18, 18)));
 };
