@@ -18,3 +18,15 @@ manifest:
   self:
     path: config
 ```
+### 2. keymapファイルで任意のレイアウトを設定
+左右のキー数をそれぞれ連結して定義します。  
+`&layoutL[左キー数]R[右キー数]`
+
+```dts
+/ {
+	chosen {
+    // 左右25キーの場合
+		zmk,physical-layout = &layoutL25R25;
+	};
+};
+```
