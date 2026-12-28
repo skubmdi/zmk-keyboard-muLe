@@ -1,1 +1,10 @@
 #include "muLe.dtsi"
+
+&layoutL19R25 { kscan = <&kscan1>; };
+&layoutL18R25 { kscan = <&kscan1>; };
+&layoutL19R21 { kscan = <&kscan1>; };
+&layoutL18R21 { kscan = <&kscan1>; };
+&layoutL19R19 { kscan = <&kscan1>; };
+&layoutL18R19 { kscan = <&kscan1>; };
+&layoutL19R18 { kscan = <&kscan1>; };
+&layoutL18R18 { kscan = <&kscan1>; };

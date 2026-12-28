@@ -1,0 +1,52 @@
+
+// 1 GND   GND 6
+// 2 0.10  MOT 5
+// 3 0.09  NCS 4
+// 4 1.12  DIO 3
+// 5 0.02  CLK 2
+// 6 3V3   3V3 1
+
+/ {
+
+    pointing_listener: pointing_listener {
+        compatible = "zmk,input-listener";
+        status = "okay";
+        device = <&pointing_device>;
+    };
+};
+
+&pinctrl {
+    spi0_default: spi0_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 2)>,
+                    <NRF_PSEL(SPIM_MOSI, 1, 12)>,
+                    <NRF_PSEL(SPIM_MISO, 1, 12)>;
+        };
+    };
+
+    spi0_sleep: spi0_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 2)>,
+                    <NRF_PSEL(SPIM_MOSI, 1, 12)>,
+                    <NRF_PSEL(SPIM_MISO, 1, 12)>;
+        };
+        low-power-enable;
+    };
+};
+
+&spi0 {
+    status = "okay";
+    compatible = "nordic,nrf-spim";
+    pinctrl-0 = <&spi0_default>;
+    pinctrl-1 = <&spi0_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+
+    pointing_device: pointing_device@0 {
+        status = "okay";
+        compatible = "pixart,paw3222";
+        reg = <0>;
+        spi-max-frequency = <2000000>;
+        irq-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
+    };
+};

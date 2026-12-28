@@ -57,11 +57,6 @@
 
 / {
 
-    chosen {
-        
-        zmk,kscan = &kscan;
-    };
-
     kscan: kscan {
 
         compatible = "zmk,kscan-gpio-matrix";
@@ -70,6 +65,14 @@
         col-gpios = COL_GPIO(1, 12), COL_GPIO(1, 11), COL_GPIO(1, 13), COL_GPIO(0, 05), COL_GPIO(1, 14), COL_GPIO(1, 15);
     };
     
+    kscan1: kscan1 {
+
+        compatible = "zmk,kscan-gpio-matrix";
+        wakeup-source; diode-direction = "col2row";
+        row-gpios = ROW_GPIO(0, 04), ROW_GPIO(0, 29), ROW_GPIO(0, 28), ROW_GPIO(0, 03), ROW_GPIO(1, 00);
+        col-gpios = COL_GPIO(1, 01), COL_GPIO(1, 11), COL_GPIO(1, 13), COL_GPIO(0, 05), COL_GPIO(1, 14), COL_GPIO(1, 15);
+    };
+
     NODE_LABEL(layoutL25R25, PL("L25R25", &kscan, &matrix_transformL25R25, KPA_LxR(25, 25)));
     NODE_LABEL(layoutL25R21, PL("L25R21", &kscan, &matrix_transformL25R21, KPA_LxR(25, 21)));
     NODE_LABEL(layoutL25R19, PL("L25R19", &kscan, &matrix_transformL25R19, KPA_LxR(25, 19)));

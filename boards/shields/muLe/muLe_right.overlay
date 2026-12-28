@@ -16,3 +16,12 @@
 &matrix_transformL18R21 { col-offset = <6>; };
 &matrix_transformL18R19 { col-offset = <6>; };
 &matrix_transformL18R18 { col-offset = <6>; };
+
+&layoutL25R19 { kscan = <&kscan1>; };
+&layoutL25R18 { kscan = <&kscan1>; };
+&layoutL21R19 { kscan = <&kscan1>; };
+&layoutL21R18 { kscan = <&kscan1>; };
+&layoutL19R19 { kscan = <&kscan1>; };
+&layoutL19R18 { kscan = <&kscan1>; };
+&layoutL18R19 { kscan = <&kscan1>; };
+&layoutL18R18 { kscan = <&kscan1>; };
