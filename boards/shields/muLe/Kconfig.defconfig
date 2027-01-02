@@ -1,5 +1,5 @@
 
-if SHIELD_MULE_LEFT
+if SHIELD_MULE_RIGHT
 
 config ZMK_KEYBOARD_NAME
     default "muLe"
@@ -13,7 +13,7 @@ config ZMK_SPLIT
 
 endif
 
-if SHIELD_MULE_LEFT
+if SHIELD_MULE_RIGHT
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
